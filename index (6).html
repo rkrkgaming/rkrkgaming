@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RKRK Gaming - Speed Racer 3D Android Game</title>
+<meta name="description" content="RKRK Gaming presents Speed Racer 3D - Ultimate Neon Street Racing for Android. Download the free APK and subscribe on YouTube.">
+<meta name="theme-color" content="#07071a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307071a'/%3E%3Cpath d='M12 44l10-24h10l-6 14h10l-4 10z' fill='%2300e5ff'/%3E%3Cpath d='M34 20h18l-10 24H24z' fill='%23b44bff' opacity='.85'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07071a; --bg2:#0d0d2b; --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.12);
+  --cyan:#00e5ff; --purple:#b44bff; --orange:#ff7a1a; --green:#39ff88; --red:#ff2a3d;
+  --text:#eef0ff; --mut:#a3a8d0;
+  --ff-head:'Orbitron','Segoe UI',system-ui,sans-serif; --ff-body:'Poppins','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--ff-body);color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{position:relative;padding:84px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.eyebrow{display:inline-block;font:700 12px var(--ff-head);letter-spacing:.3em;color:var(--cyan);margin-bottom:10px}
+h2{font:900 clamp(26px,5vw,42px)/1.15 var(--ff-head);letter-spacing:.02em}
+h2 .g{background:linear-gradient(90deg,var(--cyan),var(--purple) 55%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:620px;margin:12px auto 0}
+
+/* background */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:
+  radial-gradient(900px 600px at 80% -10%,rgba(180,75,255,.28),transparent 60%),
+  radial-gradient(800px 600px at 0% 20%,rgba(0,229,255,.18),transparent 60%),
+  linear-gradient(180deg,#07071a,#0a0a24 60%,#07071a)}
+.grid-floor{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:-1;pointer-events:none;opacity:.5;
+  background:linear-gradient(transparent,rgba(0,229,255,.12)),
+  repeating-linear-gradient(90deg,rgba(0,229,255,.35) 0 1px,transparent 1px 70px);
+  transform:perspective(420px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(transparent,#000 70%);-webkit-mask-image:linear-gradient(transparent,#000 70%);
+  animation:floor 3s linear infinite}
+@keyframes floor{to{background-position:0 0,70px 0}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s;padding:12px 0}
+nav.stuck{background:rgba(7,7,26,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px var(--ff-head);letter-spacing:.08em}
+.logo svg{width:34px;height:34px;filter:drop-shadow(0 0 8px var(--cyan))}
+.logo b{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
+.links a.l{position:relative;color:var(--mut);transition:.2s}
+.links a.l:hover{color:#fff}
+.links a.l::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--cyan);transition:.25s;box-shadow:0 0 8px var(--cyan)}
+.links a.l:hover::after{width:100%}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:#fff;border-radius:2px;position:relative;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger.open span{background:transparent}.burger.open span::before{top:0;transform:rotate(45deg)}.burger.open span::after{top:0;transform:rotate(-45deg)}
+
+/* buttons */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font:700 14px var(--ff-head);letter-spacing:.06em;transition:transform .2s,box-shadow .25s;overflow:hidden;isolation:isolate;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.dl{background:linear-gradient(135deg,var(--orange),#ff2a6d);color:#fff;box-shadow:0 0 0 0 rgba(255,122,26,.7),0 8px 28px rgba(255,80,40,.4);animation:pulse 2.2s infinite}
+.btn.dl:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 28px rgba(255,122,26,.85),0 12px 34px rgba(255,60,60,.5);animation:none}
+.btn.dl::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3s infinite;z-index:-1}
+@keyframes shine{50%,100%{transform:translateX(120%)}}
+@keyframes pulse{70%{box-shadow:0 0 0 16px rgba(255,122,26,0),0 8px 28px rgba(255,80,40,.4)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0),0 8px 28px rgba(255,80,40,.4)}}
+.btn.ghost{border:1.5px solid var(--cyan);color:var(--cyan);background:rgba(0,229,255,.06)}
+.btn.ghost:hover{background:var(--cyan);color:#041018;box-shadow:0 0 26px var(--cyan);transform:translateY(-3px)}
+.btn.yt{background:linear-gradient(135deg,#ff1f3d,#c4001a);color:#fff;box-shadow:0 8px 28px rgba(255,31,61,.45)}
+.btn.yt:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 30px rgba(255,31,61,.9)}
+.btn.sm{padding:10px 18px;font-size:12px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.brandline{display:inline-flex;align-items:center;gap:10px;font:900 clamp(18px,3vw,26px) var(--ff-head);letter-spacing:.28em;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);margin-bottom:20px}
+.brandline i{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{font:900 clamp(34px,7.2vw,66px)/1.05 var(--ff-head);letter-spacing:.01em}
+h1 .l1{display:block;background:linear-gradient(90deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .l2{display:block;background:linear-gradient(90deg,var(--orange),#ff2a6d 50%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,80,60,.35));animation:glitch 6s infinite}
+@keyframes glitch{0%,92%,100%{transform:none}94%{transform:translateX(-3px) skewX(-4deg)}96%{transform:translateX(3px) skewX(3deg)}}
+.tag{font-size:clamp(16px,2.4vw,20px);color:var(--mut);margin:18px 0 26px;max-width:520px}
+.tag b{color:#fff}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500}
+.chip svg{width:18px;height:18px}
+.chip b{color:var(--green)}
+
+.stage{position:relative;aspect-ratio:1/1;max-width:520px;margin-inline:auto;width:100%}
+.stage .ring{position:absolute;inset:6%;border-radius:50%;border:2px dashed rgba(0,229,255,.4);animation:spin 22s linear infinite}
+.stage .ring.r2{inset:16%;border-color:rgba(180,75,255,.5);animation-duration:15s;animation-direction:reverse}
+.stage .glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,rgba(180,75,255,.5),rgba(0,229,255,.18) 55%,transparent 70%);filter:blur(24px);animation:breathe 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.75}}
+.car{position:absolute;left:50%;top:50%;width:92%;transform:translate(-50%,-50%);animation:float 4.5s ease-in-out infinite;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+@keyframes float{50%{transform:translate(-50%,-56%) rotate(-1.2deg)}}
+.badge3d{position:absolute;padding:8px 14px;border-radius:14px;font:700 12px var(--ff-head);letter-spacing:.1em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);background:rgba(10,10,36,.7);animation:float2 5s ease-in-out infinite}
+.badge3d.b1{top:6%;left:0;color:var(--cyan);box-shadow:0 0 18px rgba(0,229,255,.35)}
+.badge3d.b2{bottom:10%;right:0;color:var(--orange);box-shadow:0 0 18px rgba(255,122,26,.35);animation-delay:-2s}
+.badge3d.b3{top:34%;right:-2%;color:var(--green);box-shadow:0 0 18px rgba(57,255,136,.3);animation-delay:-3.4s}
+@keyframes float2{50%{transform:translateY(-10px)}}
+.scroll-ind{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--line);border-radius:14px}
+.scroll-ind::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:2px;background:var(--cyan);transform:translateX(-50%);animation:wheel 1.6s infinite}
+@keyframes wheel{70%{transform:translate(-50%,14px);opacity:0}}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;padding:28px 22px;border-radius:22px;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--c1,var(--cyan)),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.0;transition:.3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.4),0 0 30px color-mix(in srgb,var(--c1,var(--cyan)) 35%,transparent)}
+.card:hover::before{opacity:1}
+.ico{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;background:color-mix(in srgb,var(--c1,var(--cyan)) 16%,transparent);border:1px solid color-mix(in srgb,var(--c1,var(--cyan)) 50%,transparent);animation:bob 3.2s ease-in-out infinite}
+.ico svg{width:32px;height:32px;stroke:var(--c1,var(--cyan));fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{50%{transform:translateY(-5px) rotate(3deg)}}
+.card h3{font:700 16px var(--ff-head);margin-bottom:8px;letter-spacing:.02em}
+.card p{color:var(--mut);font-size:14.5px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+.slider{position:relative}
+.viewport{overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#000;box-shadow:0 0 40px rgba(180,75,255,.25)}
+.track{display:flex;transition:transform .6s cubic-bezier(.65,0,.25,1)}
+.slide{flex:0 0 100%;aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.ph .scene{position:absolute;inset:0}
+.ph .lab{position:relative;font:900 clamp(16px,3vw,26px) var(--ff-head);letter-spacing:.14em}
+.ph .hint{position:relative;display:block;margin-top:6px;font:500 12px var(--ff-body);color:rgba(255,255,255,.7);letter-spacing:.04em}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(7,7,26,.75);border:1px solid var(--line);display:grid;place-items:center;transition:.2s;z-index:2}
+.arrow:hover{background:var(--cyan);color:#041018;box-shadow:0 0 18px var(--cyan)}
+.arrow svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.arrow.p{left:10px}.arrow.n{right:10px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots button{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.25);transition:.3s;padding:0}
+.dots button.on{width:30px;background:linear-gradient(90deg,var(--cyan),var(--purple));box-shadow:0 0 10px var(--cyan)}
+.how{padding:24px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.how h3{font:900 18px var(--ff-head);margin-bottom:14px;color:var(--orange)}
+.how ul{list-style:none;display:grid;gap:12px}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--mut)}
+.how li b{color:#fff}
+.how .k{flex:none;min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 11px var(--ff-head);background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.45);color:var(--cyan);padding:0 6px}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;counter-reset:s}
+.step{position:relative;text-align:center;padding:32px 22px 26px}
+.step .num{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:900 16px var(--ff-head);background:linear-gradient(135deg,var(--purple),var(--cyan));color:#06061a;box-shadow:0 0 18px rgba(0,229,255,.6)}
+.step .ph-ico{width:92px;height:92px;margin:6px auto 16px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.step .ph-ico svg{width:50px;height:50px;stroke:var(--c1);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font:700 16px var(--ff-head);margin-bottom:8px}
+.step p{color:var(--mut);font-size:14.5px}
+.note{margin:26px auto 0;max-width:760px;padding:14px 18px;border-radius:16px;border:1px solid rgba(57,255,136,.4);background:rgba(57,255,136,.07);font-size:14px;color:#cdf9df;display:flex;gap:12px;align-items:flex-start}
+.note svg{flex:none;width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:2;margin-top:2px}
+
+/* download + youtube */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.big{position:relative;padding:38px 30px;border-radius:28px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;transition:transform .3s}
+.big:hover{transform:translateY(-6px)}
+.big.dlc{background:radial-gradient(500px 300px at 50% 0,rgba(255,122,26,.28),transparent 70%),linear-gradient(160deg,rgba(180,75,255,.18),rgba(7,7,26,.6));box-shadow:0 0 50px rgba(255,122,26,.18)}
+.big.ytc{background:radial-gradient(500px 300px at 50% 0,rgba(255,31,61,.32),transparent 70%),linear-gradient(160deg,rgba(255,31,61,.12),rgba(7,7,26,.6));box-shadow:0 0 50px rgba(255,31,61,.2)}
+.big h3{font:900 clamp(20px,3vw,26px)/1.2 var(--ff-head)}
+.big p{color:var(--mut);max-width:400px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.meta span{font-size:12.5px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.apkicon{width:96px;height:96px;filter:drop-shadow(0 0 20px rgba(57,255,136,.6));animation:float2 4s ease-in-out infinite}
+.ytplay{width:112px;height:80px;filter:drop-shadow(0 0 24px rgba(255,31,61,.85));animation:ytpulse 2s ease-in-out infinite}
+@keyframes ytpulse{50%{transform:scale(1.1);filter:drop-shadow(0 0 40px rgba(255,31,61,1))}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:42px 0 30px;background:rgba(5,5,18,.7)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+.foot h4{font:700 13px var(--ff-head);letter-spacing:.14em;color:var(--cyan);margin-bottom:12px}
+.foot p,.foot li{color:var(--mut);font-size:14px}
+.foot ul{list-style:none;display:grid;gap:6px}
+.foot a:hover{color:#fff}
+.ytfoot{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:rgba(255,31,61,.14);border:1px solid rgba(255,31,61,.55);transition:.25s;margin-top:6px}
+.ytfoot:hover{background:var(--red);box-shadow:0 0 24px var(--red);transform:translateY(-3px)}
+.ytfoot svg{width:28px;height:28px}
+.copy{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px}
+.copy small{display:block;margin-top:6px;opacity:.75;font-size:12px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .tag{margin-inline:auto}
+  .cta-row,.badges{justify-content:center}
+  .stage{max-width:380px}
+  .feat{grid-template-columns:repeat(2,1fr)}
+  .gal{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr;text-align:center}
+}
+@media (max-width:760px){
+  section{padding:64px 0}
+  .burger{display:grid}
+  .links{position:fixed;top:0;right:0;bottom:0;width:min(300px,82vw);flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;padding:30px;background:rgba(7,7,26,.97);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .35s;font-size:18px}
+  .links.open{transform:none}
+  nav .btn.sm.top{display:none}
+  .steps{grid-template-columns:1fr;gap:36px}
+  .feat{grid-template-columns:1fr}
+  .badge3d.b3{display:none}
+  .btn{padding:14px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="RKRK Gaming home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#b44bff"/></linearGradient></defs><path d="M6 46 20 14h14l-8 18h12l-6 14z" fill="url(#lg)"/><path d="M36 14h22L44 46H30z" fill="#ff7a1a" opacity=".9"/></svg>
+      <b>RKRK</b><span>GAMING</span>
+    </a>
+    <div class="links" id="links">
+      <a class="l" href="#features">Features</a>
+      <a class="l" href="#gameplay">Gameplay</a>
+      <a class="l" href="#screenshots">Screenshots</a>
+      <a class="l" href="#download">Download</a>
+      <a class="l" href="#youtube" data-yt-scroll>YouTube</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn dl sm top" href="app-debug.apk" download="SpeedRacer3D.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        Download APK
+      </a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="grid-floor"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="brandline rv"><i></i>RKRK GAMING</div>
+      <h1 class="rv" style="--d:.08s"><span class="l1">Speed Racer 3D</span><span class="l2">Ultimate Neon Street Racing</span></h1>
+      <p class="tag rv" style="--d:.16s"><b>Floor it. Drift the neon. Own the road.</b> 100 levels, wild weather and non-stop speed, free on your Android phone.</p>
+      <div class="cta-row rv" style="--d:.24s">
+        <a class="btn dl" href="app-debug.apk" download="SpeedRacer3D.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          DOWNLOAD APK
+        </a>
+        <a class="btn ghost" href="#gameplay">WATCH THE ACTION</a>
+      </div>
+      <div class="badges rv" style="--d:.32s">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="#39ff88"><path d="M7 9h10a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-1v3a1.2 1.2 0 0 1-2.4 0v-3h-3.2v3a1.2 1.2 0 0 1-2.4 0v-3H7a1 1 0 0 1-1-1v-6a2 2 0 0 1 1-1.7zM4.6 10.5a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zm12.4 0a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM8.4 4.2 7.3 2.4M15.6 4.2l1.1-1.8M12 4a5 5 0 0 0-5 4h10a5 5 0 0 0-5-4z"/></svg><b>Android 7.0+</b> | Free APK</span>
+        <span class="chip">&#9889; 100 Levels</span>
+        <span class="chip">&#127783; Rain &amp; Snow</span>
+      </div>
+    </div>
+
+    <div class="stage rv" style="--d:.2s" aria-hidden="true">
+      <div class="glow"></div><div class="ring"></div><div class="ring r2"></div>
+      <!-- animated 3D-style racing banner (SVG sports car) -->
+      <svg class="car" viewBox="0 0 520 300">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ff2a6d"/><stop offset="1" stop-color="#b44bff"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff6ff"/><stop offset="1" stop-color="#2a4a7a"/></linearGradient>
+          <radialGradient id="wheel"><stop offset="0" stop-color="#555a6e"/><stop offset=".55" stop-color="#1b1d2e"/><stop offset="1" stop-color="#05050f"/></radialGradient>
+          <filter id="neon"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="260" cy="268" rx="205" ry="16" fill="#000" opacity=".5"/>
+        <rect x="30" y="262" width="460" height="4" rx="2" fill="#00e5ff" filter="url(#neon)" opacity=".9"/>
+        <path d="M40 200c-6-22 6-38 32-44l74-14c30-30 64-48 110-48h46c38 0 66 18 92 50l40 12c34 8 52 26 52 50v14c0 8-6 14-14 14H52c-8 0-14-6-12-24z" fill="url(#body)"/>
+        <path d="M150 142c26-26 56-42 100-42h44c32 0 56 14 80 42z" fill="url(#glass)" stroke="#0a0a20" stroke-width="3"/>
+        <path d="M262 100v42" stroke="#0a0a20" stroke-width="5"/>
+        <path d="M60 182h400" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+        <path d="M128 168c40 8 130 8 230 0" stroke="#00e5ff" stroke-width="4" fill="none" filter="url(#neon)"/>
+        <rect x="44" y="176" width="34" height="14" rx="6" fill="#fff6c8" filter="url(#neon)"/>
+        <rect x="446" y="170" width="30" height="12" rx="5" fill="#ff2a3d" filter="url(#neon)"/>
+        <path d="M118 78h284l-14 22H132z" fill="#14142f" opacity=".95"/>
+        <g><circle cx="140" cy="230" r="40" fill="url(#wheel)"/><circle cx="140" cy="230" r="22" fill="#9aa3c4"/><circle cx="140" cy="230" r="9" fill="#14142f"/><g stroke="#14142f" stroke-width="4"><path d="M140 208v44M118 230h44M124 214l32 32M156 214l-32 32"/></g><animateTransform attributeName="transform" type="rotate" from="0 140 230" to="360 140 230" dur=".7s" repeatCount="indefinite"/></g>
+        <g><circle cx="388" cy="230" r="40" fill="url(#wheel)"/><circle cx="388" cy="230" r="22" fill="#9aa3c4"/><circle cx="388" cy="230" r="9" fill="#14142f"/><g stroke="#14142f" stroke-width="4"><path d="M388 208v44M366 230h44M372 214l32 32M404 214l-32 32"/></g><animateTransform attributeName="transform" type="rotate" from="0 388 230" to="360 388 230" dur=".7s" repeatCount="indefinite"/></g>
+        <g opacity=".85"><rect x="-10" y="184" width="46" height="4" rx="2" fill="#00e5ff"><animate attributeName="x" values="-30;-6;-30" dur=".5s" repeatCount="indefinite"/></rect><rect x="-26" y="200" width="60" height="4" rx="2" fill="#b44bff"><animate attributeName="x" values="-50;-20;-50" dur=".6s" repeatCount="indefinite"/></rect><rect x="-4" y="216" width="40" height="4" rx="2" fill="#ff7a1a"><animate attributeName="x" values="-26;-2;-26" dur=".4s" repeatCount="indefinite"/></rect></g>
+      </svg>
+      <div class="badge3d b1">3D RACING</div>
+      <div class="badge3d b2">NITRO READY</div>
+      <div class="badge3d b3">LEVEL 100</div>
+    </div>
+  </div>
+  <div class="scroll-ind" aria-hidden="true"></div>
+</header>
+
+<!-- ============ FEATURES ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">KEY FEATURES</span><h2>Built for <span class="g">pure speed</span></h2><p class="sub">Everything you need for a heart-pounding arcade race on your phone.</p></div>
+    <div class="feat">
+      <article class="card rv" style="--c1:#00e5ff;--d:0s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20 9 4h6l4 16M12 8v2m0 3v2"/></svg></div>
+        <h3>Thrilling 3D Tracks &amp; Road Themes</h3><p>Race through many different looks: city highways, sunset coast, neon nights, desert canyons, snow passes and more, with rain and snow on the way.</p>
+      </article>
+      <article class="card rv" style="--c1:#ff7a1a;--d:.08s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h3>Nitro Boost &amp; High-Speed Controls</h3><p>Big left-right buttons, a GEAR button to hit top speed and a boost you can buy in the store. Simple to learn, hard to master.</p>
+      </article>
+      <article class="card rv" style="--c1:#39ff88;--d:.16s">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.2c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.6-1 1.4-2.5 1.8-2.5.8-2.5 1.8 1 1.6 2.5 1.6 2.5-.6 2.5-1.6"/></svg></div>
+        <h3>Level Progression &amp; Coin Collection</h3><p>Climb through 100 levels that get tougher. Steer onto coin trails, spend them on new cars, paints and boosts.</p>
+      </article>
+      <article class="card rv" style="--c1:#b44bff;--d:.24s">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2M9.5 8l2 2.5L14.5 7"/></svg></div>
+        <h3>Smooth Performance on Android</h3><p>Optimised to run smoothly on everyday Android phones. Landscape play, the screen stays awake, and it pauses when you take a call.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAMEPLAY / SCREENSHOTS ============ -->
+<section id="gameplay">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">GAMEPLAY</span><h2>See it. <span class="g">Feel the speed.</span></h2><p class="sub" id="screenshots">Swipe through the game screens and learn how to play in 30 seconds.</p></div>
+    <div class="gal">
+      <div class="slider rv">
+        <div class="viewport" id="viewport"><div class="track" id="track"></div></div>
+        <button class="arrow p" id="prev" aria-label="Previous screenshot"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow n" id="next" aria-label="Next screenshot"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="dots" id="dots"></div>
+      </div>
+      <aside class="how rv" style="--d:.1s">
+        <h3>HOW TO PLAY</h3>
+        <ul>
+          <li><span class="k">&#9664; &#9654;</span><span><b>Steer</b> with the big left and right buttons (or tilt your phone).</span></li>
+          <li><span class="k">GEAR</span><span><b>Hold GEAR</b> to speed up. Let go and the car slowly settles back.</span></li>
+          <li><span class="k">&#9889;</span><span><b>Boost</b> gives 10 seconds of extra speed. Buy it in the store.</span></li>
+          <li><span class="k">COIN</span><span><b>Steer onto coin trails</b> to collect them. They are never automatic.</span></li>
+          <li><span class="k">100</span><span><b>Dodge traffic</b>, clear levels and unlock new roads and weather.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">SAFE INSTALL GUIDE</span><h2>Install in <span class="g">3 easy steps</span></h2><p class="sub">The game is not on the Play Store, so Android asks one extra permission. It takes under a minute.</p></div>
+    <div class="steps">
+      <div class="card step rv" style="--c1:#00e5ff;--d:0s"><div class="num">1</div>
+        <div class="ph-ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg></div>
+        <h3>Download the APK</h3><p>Tap <b>Download APK</b>. If your browser warns that this type of file can harm your device, choose <b>Download anyway</b>.</p></div>
+      <div class="card step rv" style="--c1:#ff7a1a;--d:.1s"><div class="num">2</div>
+        <div class="ph-ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div>
+        <h3>Allow Unknown Sources</h3><p>Open the file. When Android asks, tap <b>Settings</b> and switch on <b>Allow from this source</b> for your browser or file manager.</p></div>
+      <div class="card step rv" style="--c1:#39ff88;--d:.2s"><div class="num">3</div>
+        <div class="ph-ico"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></div>
+        <h3>Install &amp; Launch</h3><p>Go back, tap <b>Install</b>, then <b>Open</b>. Rotate your phone to landscape and start racing!</p></div>
+    </div>
+    <div class="note rv"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span><b>Stay safe:</b> only download this game from the official RKRK Gaming website or the RKRK Gaming YouTube channel. After installing you can switch the unknown-sources permission off again.</span></div>
+  </div>
+</section>
+
+<!-- ============ DOWNLOAD + YOUTUBE ============ -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">GET THE GAME</span><h2>Ready to <span class="g">race?</span></h2></div>
+    <div class="two">
+      <div class="big dlc rv">
+        <svg class="apkicon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="10" fill="#0d1f1a" stroke="#39ff88" stroke-width="2.5"/><path d="M20 24l-4-6M44 24l4-6" stroke="#39ff88" stroke-width="3" stroke-linecap="round"/><path d="M14 30a18 14 0 0 1 36 0z" fill="#39ff88"/><circle cx="25" cy="26" r="2" fill="#0d1f1a"/><circle cx="39" cy="26" r="2" fill="#0d1f1a"/><path d="M32 36v10m0 0-4-4m4 4 4-4" stroke="#39ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        <h3>Download Speed Racer 3D APK</h3>
+        <p>Free for Android. No sign-up, no payments needed to play.</p>
+        <div class="meta"><span>Android 7.0+</span><span>Free</span><span>Landscape</span><span>v1.2</span></div>
+        <a class="btn dl" href="app-debug.apk" download="SpeedRacer3D.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+          DOWNLOAD APK
+        </a>
+      </div>
+      <div class="big ytc rv" id="youtube" style="--d:.1s">
+        <svg class="ytplay" viewBox="0 0 112 80" aria-hidden="true"><rect width="112" height="80" rx="22" fill="#ff1f3d"/><path d="M45 22v36l32-18z" fill="#fff"/></svg>
+        <h3>Subscribe to RKRK Gaming on YouTube</h3>
+        <p>Game updates, race gameplay, tips and new releases. Subscribe and tap the bell so you never miss one.</p>
+        <a class="btn yt" data-yt href="https://www.youtube.com/@RKRKGaming" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+          VISIT YOUTUBE CHANNEL
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:10px"><b>RKRK</b><span>GAMING</span></a>
+        <p>Indie Android games made with passion. Speed Racer 3D is our neon 3D street racer.</p>
+        <a class="ytfoot" data-yt href="https://www.youtube.com/@RKRKGaming" target="_blank" rel="noopener noreferrer" aria-label="RKRK Gaming on YouTube">
+          <svg viewBox="0 0 24 24" fill="#ff2a3d"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>
+        </a>
+      </div>
+      <div><h4>GAME INFO</h4><ul><li>Speed Racer 3D, version 1.2</li><li>Android 7.0 and above</li><li>100 levels, 12 road themes</li><li>Free to play</li></ul></div>
+      <div><h4>QUICK LINKS</h4><ul><li><a href="#features">Features</a></li><li><a href="#gameplay">Gameplay</a></li><li><a href="#install">Install guide</a></li><li><a href="#download">Download APK</a></li></ul></div>
+    </div>
+    <div class="copy">&copy; <span id="yr">2026</span> RKRK Gaming. All rights reserved.
+      <small>Disclaimer: Speed Racer 3D is an independent game by RKRK Gaming. The APK is provided as-is and is installed at your own choice. We do not collect your personal data on this website. Android and YouTube are trademarks of Google LLC.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   EDIT HERE - your own links and screenshots
+   ===================================================================== */
+var YOUTUBE_URL = "https://www.youtube.com/@RKRKGaming";   // <-- YOUR YOUTUBE CHANNEL URL (this one line changes every YouTube link)
+var SCREENSHOTS = [                                         // <-- put your screenshot file names here, e.g. "shots/1.jpg"
+  { src: "", title: "NEON CITY HIGHWAY" },
+  { src: "", title: "SUNSET COAST" },
+  { src: "", title: "RAINY NIGHT RACE" },
+  { src: "", title: "NITRO BOOST" },
+  { src: "", title: "SNOW PASS" }
+];
+/* ===================================================================== */
+
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* every YouTube link uses the single URL above */
+  $$("[data-yt]").forEach(function (a) { a.href = YOUTUBE_URL; });
+  $("#yr").textContent = new Date().getFullYear();
+
+  /* sticky nav + mobile menu */
+  var nav = $("#nav"), links = $("#links"), burger = $("#burger");
+  function onScroll() { nav.classList.toggle("stuck", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  burger.addEventListener("click", function () {
+    var o = links.classList.toggle("open"); burger.classList.toggle("open", o); burger.setAttribute("aria-expanded", o);
+  });
+  $$("a", links).forEach(function (a) { a.addEventListener("click", function () { links.classList.remove("open"); burger.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); }); });
+
+  /* scroll reveal */
+  var rv = $$(".rv");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+    rv.forEach(function (n) { io.observe(n); });
+  } else { rv.forEach(function (n) { n.classList.add("in"); }); }
+
+  /* screenshot slider */
+  var scenes = [
+    ["#0b1d3a", "#00e5ff", "#b44bff"], ["#3a1030", "#ff7a1a", "#ff2a6d"], ["#070a18", "#6a7bff", "#00e5ff"],
+    ["#2a0c0c", "#ff7a1a", "#ffd23a"], ["#0b2a3a", "#bff6ff", "#39ff88"]
+  ];
+  var track = $("#track"), dots = $("#dots"), cur = 0, timer = null;
+  SCREENSHOTS.forEach(function (s, i) {
+    var sl = document.createElement("div"); sl.className = "slide";
+    var c = scenes[i % scenes.length];
+    var ph = document.createElement("div"); ph.className = "ph";
+    ph.innerHTML = '<svg class="scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sg' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset="1" stop-color="' + c[1] + '" stop-opacity=".55"/></linearGradient></defs><rect width="160" height="90" fill="url(#sg' + i + ')"/><circle cx="118" cy="30" r="12" fill="' + c[2] + '" opacity=".55"/><path d="M0 52 40 40l30 9 40-14 50 17v38H0z" fill="#000" opacity=".35"/><path d="M62 90 76 48h8l14 42z" fill="#15152e"/><path d="M80 52v6m0 6v6m0 6v6" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 4"/></svg><div><div class="lab"></div><span class="hint">Replace with your screenshot (see SCREENSHOTS in the code)</span></div>';
+    $(".lab", ph).textContent = s.title;
+    if (s.src) {
+      var im = new Image(); im.alt = "Speed Racer 3D screenshot: " + s.title; im.loading = "lazy";
+      im.onload = function () { ph.style.display = "none"; sl.appendChild(im); };
+      im.src = s.src;
+    }
+    sl.appendChild(ph); track.appendChild(sl);
+    var d = document.createElement("button"); d.setAttribute("aria-label", "Screenshot " + (i + 1));
+    d.addEventListener("click", function () { go(i); restart(); }); dots.appendChild(d);
+  });
+  function go(n) {
+    cur = (n + SCREENSHOTS.length) % SCREENSHOTS.length;
+    track.style.transform = "translateX(" + (-100 * cur) + "%)";
+    $$("button", dots).forEach(function (b, i) { b.classList.toggle("on", i === cur); });
+  }
+  function restart() { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 4500); }
+  $("#prev").addEventListener("click", function () { go(cur - 1); restart(); });
+  $("#next").addEventListener("click", function () { go(cur + 1); restart(); });
+  var vp = $("#viewport"), sx = 0, dx = 0;
+  vp.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; dx = 0; clearInterval(timer); }, { passive: true });
+  vp.addEventListener("touchmove", function (e) { dx = e.touches[0].clientX - sx; }, { passive: true });
+  vp.addEventListener("touchend", function () { if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); restart(); });
+  go(0); restart();
+
+  /* racing speed-lines background */
+  var cv = $("#fx"), g = cv.getContext("2d"), W, H, P = [], DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var cols = ["#00e5ff", "#b44bff", "#ff7a1a", "#39ff88"];
+  function size() { W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR; var n = Math.min(70, Math.round(innerWidth / 16)); P = []; for (var i = 0; i < n; i++) P.push(mk(true)); }
+  function mk(any) { return { x: Math.random() * W, y: any ? Math.random() * H : -40, l: (30 + Math.random() * 120) * DPR, s: (4 + Math.random() * 12) * DPR, c: cols[(Math.random() * cols.length) | 0], a: .15 + Math.random() * .5, w: (1 + Math.random() * 1.6) * DPR }; }
+  function frame() {
+    g.clearRect(0, 0, W, H);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i]; p.y += p.s;
+      var gr = g.createLinearGradient(0, p.y - p.l, 0, p.y); gr.addColorStop(0, "transparent"); gr.addColorStop(1, p.c);
+      g.globalAlpha = p.a; g.strokeStyle = gr; g.lineWidth = p.w; g.beginPath(); g.moveTo(p.x, p.y - p.l); g.lineTo(p.x, p.y); g.stroke();
+      if (p.y - p.l > H) P[i] = mk(false);
+    }
+    g.globalAlpha = 1; raf = requestAnimationFrame(frame);
+  }
+  var raf; size(); addEventListener("resize", size);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    frame();
+    document.addEventListener("visibilitychange", function () { cancelAnimationFrame(raf); if (!document.hidden) frame(); });
+  }
+})();
+</script>
+</body>
+</html>
